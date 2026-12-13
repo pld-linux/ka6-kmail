@@ -1,18 +1,18 @@
 #
 # Conditional build:
 %bcond_with	tests		# build with tests
-%define		kdeappsver	26.08.3
+%define		kdeappsver	26.12.0
 %define		kframever	6.29.0
 %define		qtver		5.15.2
 %define		kaname		kmail
 Summary:	kmail
 Name:		ka6-%{kaname}
-Version:	26.08.3
+Version:	26.12.0
 Release:	1
 License:	GPL v2+/LGPL v2.1+
 Group:		X11/Applications
 Source0:	https://download.kde.org/stable/release-service/%{kdeappsver}/src/%{kaname}-%{version}.tar.xz
-# Source0-md5:	02526fe88365f478bc1db72fba112b55
+# Source0-md5:	4cb8741bf354093f05d2d7c6890a3da2
 URL:		http://www.kde.org/
 BuildRequires:	Qt6Core-devel >= %{qtver}
 BuildRequires:	Qt6DBus-devel
@@ -33,7 +33,6 @@ BuildRequires:	ka6-akonadi-contacts-devel >= %{kdeappsver}
 BuildRequires:	ka6-akonadi-devel >= %{kdeappsver}
 BuildRequires:	ka6-akonadi-mime-devel >= %{kdeappsver}
 BuildRequires:	ka6-akonadi-search-devel >= %{kdeappsver}
-BuildRequires:	ka6-kcalutils-devel >= %{kdeappsver}
 BuildRequires:	ka6-kidentitymanagement-devel >= %{kdeappsver}
 BuildRequires:	ka6-kldap-devel >= %{kdeappsver}
 BuildRequires:	ka6-kmailtransport-devel >= %{kdeappsver}
@@ -159,10 +158,16 @@ rm -rf $RPM_BUILD_ROOT
 %attr(755,root,root) %{_bindir}/akonadi_mailfilter_agent
 %attr(755,root,root) %{_bindir}/akonadi_mailmerge_agent
 %attr(755,root,root) %{_bindir}/akonadi_sendlater_agent
+%attr(755,root,root) %{_bindir}/akonadi_snooze_agent
 %attr(755,root,root) %{_bindir}/akonadi_unifiedmailbox_agent
 %attr(755,root,root) %{_bindir}/kmail
 %attr(755,root,root) %{_bindir}/kmail-refresh-settings
 %attr(755,root,root) %{_bindir}/ktnef
+%{_libdir}/qt6/plugins/pim6/akonadi/config/snoozeagentconfig.so
+%{_libdir}/qt6/plugins/pim6/kcms/kmail/kcm_kmail_accessibility.so
+
+
+
 %{_libdir}/libkmailprivate.so.*.*
 %ghost %{_libdir}/libkmailprivate.so.6
 %{_libdir}/libmailfilteragentprivate.so.*.*
@@ -192,13 +197,19 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/akonadi/agents/mailfilteragent.desktop
 %{_datadir}/akonadi/agents/mailmergeagent.desktop
 %{_datadir}/akonadi/agents/sendlateragent.desktop
+%{_datadir}/akonadi/agents/snoozeagent.desktop
 %{_datadir}/akonadi/agents/unifiedmailboxagent.desktop
 %{_desktopdir}/kmail_view.desktop
 %{_desktopdir}/org.kde.kmail-refresh-settings.desktop
 %{_desktopdir}/org.kde.kmail2.desktop
 %{_desktopdir}/org.kde.ktnef.desktop
+%{_datadir}/config.kcfg/akonadi_unifiedmailbox.kcfg
 %{_datadir}/config.kcfg/archivemailagentsettings.kcfg
+%{_datadir}/config.kcfg/followupreminderagentsettings.kcfg
 %{_datadir}/config.kcfg/kmail.kcfg
+%{_datadir}/config.kcfg/mailmergeagentsettings.kcfg
+%{_datadir}/config.kcfg/sendlateragentsettings.kcfg
+%{_datadir}/config.kcfg/snoozeagentsettings.kcfg
 %{_datadir}/dbus-1/interfaces/org.kde.kmail.kmail.xml
 %{_datadir}/dbus-1/interfaces/org.kde.kmail.kmailpart.xml
 %{_datadir}/dbus-1/services/org.kde.kmail.service
@@ -221,6 +232,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/knotifications6/akonadi_mailfilter_agent.notifyrc
 %{_datadir}/knotifications6/akonadi_mailmerge_agent.notifyrc
 %{_datadir}/knotifications6/akonadi_sendlater_agent.notifyrc
+%{_datadir}/knotifications6/akonadi_snooze_agent.notifyrc
 %{_datadir}/knotifications6/kmail2.notifyrc
 %{_datadir}/knotifications6/kontact.notifyrc
 %{_datadir}/metainfo/org.kde.kmail2.appdata.xml
